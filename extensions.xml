@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<extensions>
+  <details>
+    <title lang="EN">Pandora (Innovo)</title>
+  </details>
+  <plugins>
+    <plugin name="Pandora" version="0.7.0+innovo.1" minTarget="8.3.0" maxTarget="*">
+      <title lang="EN">Pandora</title>
+      <desc lang="EN">Pandora streaming radio for LMS (Innovo distribution, forked from sspiff/lms-plugin-pyrrha)</desc>
+      <category>musicservices</category>
+      <url>https://github.com/InnovoDeveloper/lms-plugin-pandora/releases/download/0.7.0+innovo.1/lms-plugin-Pandora-0.7.0+innovo.1.zip</url>
+      <sha>3737a4bb144f02c9c147d4cf41375ac86bc95615</sha>
+      <creator>InnovoDeveloper</creator>
+    </plugin>
+  </plugins>
+</extensions>
