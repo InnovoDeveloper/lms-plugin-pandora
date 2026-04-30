@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve plugin metadata
+        id: meta
+        run: |
+          # the Makefile derives PLUGIN_VERSION from `git describe`, but
+          # GitHub Actions checks out the tag in detached-HEAD state where
+          # the latest reachable tag IS this one — so describe will return
+          # the tag verbatim, e.g. v0.7.0+innovo.1
+          # The Makefile expects a leading-digit version though, so strip
+          # the leading "v" before piping into make.
+          RAW_TAG="${GITHUB_REF_NAME}"
+          VERSION="${RAW_TAG#v}"
+          NAME="$(sed -n 's,.*<plugin.*name="\([^"]*\)".*,\1,p' misc/repo.xml)"
+          ZIP="lms-plugin-${NAME}-${VERSION}.zip"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "name=${NAME}"       >> "$GITHUB_OUTPUT"
+          echo "zip=${ZIP}"         >> "$GITHUB_OUTPUT"
+          echo "tag=${RAW_TAG}"     >> "$GITHUB_OUTPUT"
+
+      - name: Build distribution
+        run: |
+          # the Makefile uses git describe; force the version to come from
+          # the tag we're building (without the leading 'v')
+          make dist PLUGIN_VERSION="${{ steps.meta.outputs.version }}"
+          ls -la obj/dist/
+
+      - name: Compute zip SHA1 (for release notes)
+        id: sha
+        run: |
+          SHA="$(shasum obj/dist/${{ steps.meta.outputs.zip }} | cut -d' ' -f1)"
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.tag }}
+          body: |
+            Innovo Pandora plugin build `${{ steps.meta.outputs.version }}`.
+
+            Asset: `${{ steps.meta.outputs.zip }}`
+            SHA1: `${{ steps.sha.outputs.sha }}`
+
+            Subscribe LMS to the extensions repo at:
+            <https://innovodeveloper.github.io/lms-plugin-pandora/extensions.xml>
+
+            and the LMS plugin manager will pick this version up automatically.
+          files: |
+            obj/dist/${{ steps.meta.outputs.zip }}
+            obj/dist/repo.xml
+          fail_on_unmatched_files: true
+
+      - name: Stage gh-pages content
+        run: |
+          mkdir -p public
+          # served at https://innovodeveloper.github.io/lms-plugin-pandora/extensions.xml
+          cp obj/dist/repo.xml public/extensions.xml
+          cat > public/index.html <<HTML
+          <!doctype html>
+          <html><head><meta charset="utf-8"><title>Innovo LMS Pandora plugin</title></head>
+          <body>
+          <h1>Innovo LMS Pandora plugin</h1>
+          <p>This page hosts the LMS extensions repository descriptor for the
+             <a href="https://github.com/InnovoDeveloper/lms-plugin-pandora">Innovo Pandora plugin</a>.</p>
+          <p>Subscribe LMS to:
+             <code>https://innovodeveloper.github.io/lms-plugin-pandora/extensions.xml</code></p>
+          <p>Latest published version: <strong>${{ steps.meta.outputs.version }}</strong></p>
+          </body></html>
+          HTML
+
+      - name: Publish extensions.xml to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "publish extensions.xml for ${{ steps.meta.outputs.tag }}"
