@@ -17,7 +17,7 @@ PLUGIN_VERSION  := $(shell git describe | sed -E 's/^([0-9]+\.[0-9]+\.[0-9]+)-([
 
 GIT_COMMIT_DATE := $(shell env TZ= date -r `git log -1 --format="%at"` '+%Y-%m-%dT%H:%M:%S')
 PLUGIN_ZIP       = lms-plugin-$(PLUGIN_NAME)-$(PLUGIN_VERSION).zip
-PLUGIN_ZIPURL    = https://github.com/sspiff/lms-plugin-pyrrha/releases/download/$(PLUGIN_VERSION)/$(PLUGIN_ZIP)
+PLUGIN_ZIPURL    = https://github.com/InnovoDeveloper/lms-plugin-pandora/releases/download/$(PLUGIN_VERSION)/$(PLUGIN_ZIP)
 
 OBJDIR = obj
 

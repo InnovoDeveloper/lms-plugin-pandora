@@ -1,11 +1,11 @@
 <?xml version="1.0"?>
 <extension>
-  <id>CF2D3A6A-F98B-4750-9206-444C8BCF33AA</id>
+  <id>CFAC35BB-075E-4FBA-9B04-8FC48CCD169C</id>
   <name>PLUGIN_PYRRHA_MODULE_NAME</name>
   <version>__VERSION__</version>
   <description>PLUGIN_PYRRHA_DAUGHTEROFPANDORA</description>
-  <creator>sspiff</creator>
-  <homepageURL>https://github.com/sspiff/lms-plugin-pyrrha</homepageURL>
+  <creator>InnovoDeveloper (forked from sspiff/lms-plugin-pyrrha)</creator>
+  <homepageURL>https://github.com/InnovoDeveloper/lms-plugin-pandora</homepageURL>
   <module>Plugins::Pyrrha::Plugin</module>
   <icon>plugins/Pyrrha/html/images/icon_svg.png</icon>
   <optionsURL>plugins/Pyrrha/settings/basic.html</optionsURL>

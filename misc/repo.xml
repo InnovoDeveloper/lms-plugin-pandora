@@ -1,16 +1,16 @@
 <?xml version="1.0"?>
 <extensions>
   <details>
-    <title lang="EN">Pyrrha</title>
+    <title lang="EN">Pandora (Innovo)</title>
   </details>
   <plugins>
-    <plugin name="Pyrrha" version="__VERSION__" minTarget="8.3.0" maxTarget="*">
-      <title lang="EN">Pyrrha</title>
-      <desc lang="EN">Daughter of Pandora</desc>
+    <plugin name="Pandora" version="__VERSION__" minTarget="8.3.0" maxTarget="*">
+      <title lang="EN">Pandora</title>
+      <desc lang="EN">Pandora streaming radio for LMS (Innovo distribution, forked from sspiff/lms-plugin-pyrrha)</desc>
       <category>musicservices</category>
       <url>__ZIPURL__</url>
       <sha>__SHA__</sha>
-      <creator>sspiff</creator>
+      <creator>InnovoDeveloper</creator>
     </plugin>
   </plugins>
 </extensions>
