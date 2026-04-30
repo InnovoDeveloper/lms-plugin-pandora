@@ -1,17 +1,17 @@
 PLUGIN_PYRRHA_MODULE_NAME
-	CS	Pyrrha
-	DA	Pyrrha
-	DE	Pyrrha
-	EN	Pyrrha
-	ES	Pyrrha
-	FI	Pyrrha
-	FR	Pyrrha
-	IT	Pyrrha
-	NL	Pyrrha
-	NO	Pyrrha
-	PL	Pyrrha
-	RU	Pyrrha
-	SV	Pyrrha
+	CS	Pandora
+	DA	Pandora
+	DE	Pandora
+	EN	Pandora
+	ES	Pandora
+	FI	Pandora
+	FR	Pandora
+	IT	Pandora
+	NL	Pandora
+	NO	Pandora
+	PL	Pandora
+	RU	Pandora
+	SV	Pandora
 
 PLUGIN_PYRRHA_PANDORA
 	CS	Pandora
