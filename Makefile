@@ -13,9 +13,16 @@ PLUGIN_NAME     := $(shell sed -n 's,.*<plugin.*name="\([^"]*\)".*,\1,p' misc/re
 # cause LMS to see this build as newer than 0.4.2.
 # This is definitely an abuse of the current implementation of the version
 # comparator, but we only depend on it for dev testing builds.
-PLUGIN_VERSION  := $(shell git describe | sed -E 's/^([0-9]+\.[0-9]+\.[0-9]+)-([0-9]+)-(g[0-9a-f]+)$$/\1+\2\3/')
+# PLUGIN_VERSION is normally derived from `git describe`, but allow the caller
+# to override on the command line (the CI release workflow does this with the
+# pushed tag) so we don't depend on any annotated-tag reachability quirks of
+# shallow clones / detached-HEAD checkouts.
+PLUGIN_VERSION ?= $(shell git describe 2>/dev/null | sed -E 's/^v?([0-9]+\.[0-9]+\.[0-9]+)-([0-9]+)-(g[0-9a-f]+)$$/\1+\2\3/' | sed -E 's/^v//')
 
-GIT_COMMIT_DATE := $(shell env TZ= date -r `git log -1 --format="%at"` '+%Y-%m-%dT%H:%M:%S')
+# GNU and BSD `date` disagree on how to format an epoch; try GNU first
+# (`-d @ts`), fall back to BSD (`-r ts`).
+GIT_COMMIT_TS   := $(shell git log -1 --format="%at")
+GIT_COMMIT_DATE := $(shell env TZ= date -d @$(GIT_COMMIT_TS) '+%Y-%m-%dT%H:%M:%S' 2>/dev/null || env TZ= date -r $(GIT_COMMIT_TS) '+%Y-%m-%dT%H:%M:%S')
 PLUGIN_ZIP       = lms-plugin-$(PLUGIN_NAME)-$(PLUGIN_VERSION).zip
 PLUGIN_ZIPURL    = https://github.com/InnovoDeveloper/lms-plugin-pandora/releases/download/$(PLUGIN_VERSION)/$(PLUGIN_ZIP)
 
