@@ -3,7 +3,10 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      # Innovo release tags use the form "<x.y.z>+innovo.<n>" (no leading 'v').
+      # Keeping the tag and the in-XML URL identical avoids the 'v'-prefix
+      # mismatch the Makefile would otherwise have to thread separately.
+      - '[0-9]+.[0-9]+.[0-9]+*'
 
 permissions:
   contents: write
@@ -30,7 +33,8 @@ jobs:
           # The Makefile expects a leading-digit version though, so strip
           # the leading "v" before piping into make.
           RAW_TAG="${GITHUB_REF_NAME}"
-          VERSION="${RAW_TAG#v}"
+          # tag and version are identical for Innovo releases — no 'v' prefix
+          VERSION="${RAW_TAG}"
           NAME="$(sed -n 's,.*<plugin.*name="\([^"]*\)".*,\1,p' misc/repo.xml)"
           ZIP="lms-plugin-${NAME}-${VERSION}.zip"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
