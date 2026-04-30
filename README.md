@@ -1,58 +1,49 @@
-# Pyrrha: Daughter of Pandora
+# Pandora plugin for Lyrion Music Server (Innovo distribution)
 
-Daughter of Pandora, Survivor of the Flood, Lyrion Music Server plugin.
+This is a fork of [sspiff/lms-plugin-pyrrha](https://github.com/sspiff/lms-plugin-pyrrha) — *Pyrrha: Daughter of Pandora* — distributed by [Innovo](https://github.com/InnovoDeveloper) as **Pandora** for our own deployments and anyone else who finds it useful. All credit for the underlying plugin goes to [sspiff](https://github.com/sspiff).
 
-## Disclaimer
+## What's different from upstream
 
-This plugin is not approved by Pyrrha's mother, and as such, its use may
-not be tolerated.  _Invite the wrath of the Gods at your own risk._
+- **Display name** is "Pandora" instead of "Pyrrha" in the LMS UI. The internal Perl namespace, command tag (`pyrrha`), and prefs filename (`pyrrha.prefs`) are preserved so installations migrate cleanly without losing credentials.
+- **Distinct extension UUID** (`CFAC35BB-075E-4FBA-9B04-8FC48CCD169C`) so this plugin coexists with upstream Pyrrha on the same LMS without collision.
+- **Includes a station-list session-recovery fix** ([clear cached websvc when getStationList sees apiCode 1001](https://github.com/sspiff/lms-plugin-pyrrha/pull/46)) — the same patch is also submitted upstream as PR #46.
+- Builds publishable on Linux runners (the upstream Makefile is macOS-only because of `date -r`).
 
-## Limitations
+## Subscribing your LMS to this plugin's updates
 
-- Fetches your station list and plays your stations
-- Does not support account management
-- Does not support station curation
+Add this URL to LMS → Settings → Plugins → Additional Repositories:
 
-Pyrrha has been tested with LMS 8.4.1 running in a docker container with
-playback directed at the Local Player plugin, and with LMS 8.5.1 and
-squeezelite running under piCorePlayer on a pair of Raspberry Pis.
+```
+https://innovodeveloper.github.io/lms-plugin-pandora/extensions.xml
+```
 
-## Usage
+After saving, the LMS plugin manager will offer **Pandora** under "3rd Party Plugins". Enable it, restart LMS, and from then on every release published here is picked up by the plugin manager's normal update polling.
 
-Pyrrha is now included in LMS's 3rd-party repositories.  To get started:
+## Trademark note
 
-1. In LMS, navigate to the plugin settings page.  Find Pyrrha, check the
-   box to enable it, and restart LMS.
-2. With LMS restarted, navigate to Pyrrha's settings page, and enter your
-   username and password.
-3. You can find Pyrrha on the LMS home page under **My Apps**.
+"Pandora" is a registered trademark of Pandora Media (now SiriusXM). This plugin is an unofficial third-party client. It does not have permission from Pandora Media to use that name; we ship it under that label for our own internal product naming. If you redistribute this plugin further, that's your call — same gray-zone footing as every other community plugin that talks to a trademarked service. Use at your own risk.
 
-## Development
+## Maintaining the fork
 
-From the root of the git repository, a simple ```make``` should produce
-the plugin zip and repo xml, both of which will be output to ```obj/dist/```.
+```
+git remote add upstream https://github.com/sspiff/lms-plugin-pyrrha
+git fetch upstream
+git checkout main
+git merge --ff-only upstream/main      # keep main as a verbatim mirror
+git push origin main
 
-The plugin version baked into the build artifacts by the ```Makefile```
-is determined by ```git describe```.  Use ```git tag -a``` to set the text
-returned by ```describe```.
+git checkout innovo/main
+git rebase main                         # bring our patches forward
+git push --force-with-lease origin innovo/main
 
-Note that the ```Makefile``` uses some archaic magic.  The incantations
-are known to work on a Mac with the xcode cli tools installed.
+git tag -a 0.X.Y+innovo.N -m "..." innovo/main
+git push origin 0.X.Y+innovo.N          # CI builds + publishes
+```
 
-The Inkscape source for the icon can be found under ```misc/```.
+## Original README
 
-## Acknowledgements
+[Available on the upstream project.](https://github.com/sspiff/lms-plugin-pyrrha)
 
-Thank you to the [forum](https://forums.lyrion.org) users for their
-encouragement and support.
+## License
 
-Pyrrha was heavily influenced by the standard plugins in the
-[Lyrion Music Server](https://github.com/LMS-Community/slimserver).
-After all, the apple falls not far from the
-[tree](https://github.com/LMS-Community/slimserver/tree/public/8.4/Slim/Plugin/Pandora).
-
-Pyrrha contains the following 3rd-party perl modules
-```Crypt::Blowfish_PP```, ```Crypt::ECB```, ```JSON```,
-```Promise::ES6```, and ```WebService::Pandora```.
-See [3RDPARTY](3RDPARTY.md).
-
+Same as upstream.
