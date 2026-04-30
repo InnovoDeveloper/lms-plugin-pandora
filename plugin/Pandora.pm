@@ -211,6 +211,16 @@ sub _getStationList {
       checksum => $checksum,
     };
   });
+  })->catch(sub {
+    my $error = shift;
+    if (ref $error eq 'HASH' && $error->{'apiCode'} == 1001) {
+      # auth token expired, clear our cached credentials so the next
+      # call re-logs in instead of reusing the stale websvc for the
+      # remainder of $WEBSVC_LIFETIME (which can be hours)
+      $log->info('auth token expired in stationlist, clearing cache');
+      %cache = ();
+    }
+    die ref $error eq 'HASH' ? $error->{'message'} : $error;
   });
 }
 
