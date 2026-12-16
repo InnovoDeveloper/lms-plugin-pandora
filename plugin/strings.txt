@@ -29,8 +29,7 @@ PLUGIN_PYRRHA_PANDORA
 	SV	Pandora
 
 PLUGIN_PYRRHA_DAUGHTEROFPANDORA
-	EN	Daughter of Pandora
-	FR	Fille de Pandore
+	EN	Pandora for Lyrion
 
 PLUGIN_PYRRHA_IDLE_STOPPING
 	CS	Překročen čas nečinnosti Pandora, pro pokračování poslechu stiskněte tlačítko PLAY.
@@ -77,8 +76,7 @@ PLUGIN_PYRRHA_FORCE_NONMATERIAL_APPICON
 	FR	Utiliser l'icône "non Material" de l'application.
 
 PLUGIN_PYRRHA_DISCLAIMER
-	EN	<p>This plugin is not approved by Pyrrha's mother, and as such, its use may not be tolerated. <em>Invite the wrath of the Gods at your own risk.</em></p>
-	FR	<p>Ce plugin n'est pas approuvé par la mère de Pyrrha et, en tant que tel, son utilisation peut ne pas être tolérée. <em>Invoquez la colère des dieux à vos propres risques.</em></p>
+	EN	<p>Innovo distribution of the community Pyrrha plugin by sspiff. Not affiliated with or endorsed by Pandora Media. Requires your own Pandora account.</p>
 
 PLUGIN_PYRRHA_STATION_SORT_ORDER
 	EN	Sort order of station list

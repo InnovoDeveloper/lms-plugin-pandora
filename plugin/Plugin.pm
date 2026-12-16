@@ -110,7 +110,7 @@ sub handleFeed {
   my $items = [];
   my %opml = (
     'type'  => 'opml',
-    'title' => 'Pyrrha',   #XXX
+    'title' => 'Pandora',
     'items' => $items,
     # we cache ourselves, tell lms not to:
     'nocache' => 1,

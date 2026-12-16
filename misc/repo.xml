@@ -4,7 +4,7 @@
     <title lang="EN">Pandora (Innovo)</title>
   </details>
   <plugins>
-    <plugin name="Pandora" version="__VERSION__" minTarget="8.3.0" maxTarget="*">
+    <plugin name="Pyrrha" version="__VERSION__" minTarget="8.3.0" maxTarget="*">
       <title lang="EN">Pandora</title>
       <desc lang="EN">Pandora streaming radio for LMS (Innovo distribution, forked from sspiff/lms-plugin-pyrrha)</desc>
       <category>musicservices</category>
